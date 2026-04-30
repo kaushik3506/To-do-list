@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Creative To-Do App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            overflow: hidden;
+        }
+
+        .container {
+            width: 430px;
+            padding: 25px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: white;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        h1 span {
+            color: #ffd369;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        #text {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 14px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        #text::placeholder {
+            color: #ddd;
+        }
+
+        #add {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ffd369, #ff9f1c);
+            color: #222;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #add:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(255, 211, 105, 0.4);
+        }
+
+        #taskList {
+            margin-top: 10px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.4s ease;
+        }
+
+        .todo-item span {
+            flex: 1;
+            margin-left: 12px;
+            text-align: left;
+            font-size: 15px;
+        }
+
+        .todo-item.completed span {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ffd369;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            border: none;
+            background: crimson;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            transform: scale(1.08);
+            background: red;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 211, 105, 0.15);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        .glow.one {
+            top: 10%;
+            left: 20%;
+        }
+
+        .glow.two {
+            bottom: 10%;
+            right: 20%;
+            background: rgba(255, 105, 180, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+
+    <div class="container">
+        <h1>🌙 Creative <span>To-Do</span></h1>
+
+        <div class="input-box">
+            <input type="text" id="text" placeholder="What's on your mind?">
+            <button id="add">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let taskList = document.getElementById("taskList");
+        let textInput = document.getElementById("text");
+
+        function addTask() {
+            let text = textInput.value.trim();
+
+            if (text === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.className = "todo-item";
+
+            let checkBox = document.createElement("input");
+            checkBox.type = "checkbox";
+
+            checkBox.addEventListener("change", function () {
+                li.classList.toggle("completed");
+            });
+
+            let span = document.createElement("span");
+            span.innerText = text;
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.innerText = "✕";
+            deleteBtn.className = "delete-btn";
+
+            deleteBtn.addEventListener("click", function () {
+                li.style.opacity = "0";
+                li.style.transform = "translateX(40px)";
+                setTimeout(() => li.remove(), 300);
+            });
+
+            li.appendChild(checkBox);
+            li.appendChild(span);
+            li.appendChild(deleteBtn);
+
+            taskList.appendChild(li);
+            textInput.value = "";
+        }
+
+        document.getElementById("add").addEventListener("click", addTask);
+
+        textInput.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") addTask();
+        });
+    </script>
+</body>
+  </html>
